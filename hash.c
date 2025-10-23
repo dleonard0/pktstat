@@ -25,9 +25,7 @@ struct hashelt {
 };
 
 static struct hashelt **
-find(h, key)
-	struct hash *h;
-	const void *key;
+find(struct hash *h, const void *key)
 {
 	unsigned int hash = (*h->hashfn)(key);
 	struct hashelt **he;
@@ -40,9 +38,7 @@ find(h, key)
 
 /* Find the data associated with a key. Returns 0 if not found. */
 const void *
-hash_lookup(h, key)
-	struct hash *h;
-	const void *key;
+hash_lookup(struct hash *h,	const void *key)
 {
 	struct hashelt **he = find(h, key);
 
@@ -59,10 +55,7 @@ hash_lookup(h, key)
  * pointers.
  */
 void
-hash_store(h, key, data)
-	struct hash *h;
-	const void *key;
-	const void *data;
+hash_store(struct hash *h, const void *key,	const void *data)
 {
 	struct hashelt **he = find(h, key);
 	struct hashelt *e;
@@ -86,9 +79,7 @@ hash_store(h, key, data)
 
 /* Free a hashed value */
 void
-hash_del(h, key)
-	struct hash *h;
-	const void *key;
+hash_del(struct hash *h, const void *key)
 {
 	struct hashelt **he = find(h, key);
 
@@ -105,8 +96,7 @@ hash_del(h, key)
 
 /* Free all the values stored in a hash table */
 void
-hash_clear(h)
-	struct hash *h;
+hash_clear(struct hash *h)
 {
 	int i;
 
@@ -124,9 +114,7 @@ hash_clear(h)
 
 /* A generic hashing function for binary data */
 unsigned int
-hash_generic(data, sz)
-	const void *data;
-	size_t sz;
+hash_generic(	const void *data,	size_t sz)
 {
 	unsigned int hash = 0;
 	const unsigned char *p = (const unsigned char *)data;

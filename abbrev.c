@@ -39,8 +39,7 @@ static int abbrev_match(const char *, const char *);
  * Return 1 if they match.
  */
 static int
-abbrev_match(tag, pattern)
-	const char *tag, *pattern;
+abbrev_match(const char *tag, const char * pattern)
 {
 	while (*pattern) {
 		/* '*' matches zero or more non-space characters */
@@ -81,8 +80,7 @@ abbrev_match(tag, pattern)
  * that matches the tag; otherwise return the original tag.
  */
 const char *
-abbrev_tag(tag)
-	const char *tag;
+abbrev_tag(	const char *tag)
 {
 	int i;
 
@@ -95,8 +93,7 @@ abbrev_tag(tag)
 
 /* Add an abbreviation pattern to the list of known patterns */
 void
-abbrev_add(abbrev)
-	const char *abbrev;
+abbrev_add(const char *abbrev)
 {
 	char *name, *pattern, *p;
 
@@ -134,9 +131,7 @@ abbrev_add(abbrev)
 
 /* Load the abbreviations listed in the given file */
 void
-abbrev_add_file(filename, ignore_open_error)
-	const char *filename;
-	int ignore_open_error;
+abbrev_add_file(	const char *filename, int ignore_open_error)
 {
 	FILE *f;
 	char pattern[1024];		/* XXX arbitrary limit? */

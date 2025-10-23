@@ -29,9 +29,8 @@
  */
 
 const char *
-loop_tag(p, end)
-        const char *p;
-	const char *end;
+loop_tag(const char *p,	const char *end)
+
 {
 	u_int32_t af;
 	static char tag[TAGLEN];

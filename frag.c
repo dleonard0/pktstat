@@ -75,9 +75,7 @@ static void bucket_delete(struct fragtab *fragtab, struct bucket *bucket);
 
 /* Compute a hash index from a key string */
 static unsigned int
-hash(key, keylen)
-	const void *key;
-	int keylen;
+hash(	const void *key, int keylen)
 {
 	unsigned int h = 0;
 	unsigned char *p;
@@ -89,9 +87,7 @@ hash(key, keylen)
 
 /* Remove a bucket from the lru list */
 static void
-bucket_lru_remove(fragtab, bucket)
-	struct fragtab *fragtab;
-	struct bucket *bucket;
+bucket_lru_remove(struct fragtab *fragtab, struct bucket *bucket)
 {
 
 	if (bucket->lru_back)
@@ -106,9 +102,7 @@ bucket_lru_remove(fragtab, bucket)
 
 /* Place a (removed) bucket at the front of the lru list */
 static void
-bucket_lru_insert(fragtab, bucket)
-	struct fragtab *fragtab;
-	struct bucket *bucket;
+bucket_lru_insert(struct fragtab *fragtab, struct bucket *bucket)
 {
 	if (fragtab->lru_first) {
 		bucket->lru_fwd = fragtab->lru_first;
@@ -125,8 +119,7 @@ bucket_lru_insert(fragtab, bucket)
 
 /* Unlink and deallocate a fragment */
 static void
-frag_delete(frag)
-	struct frag *frag;
+frag_delete(struct frag *frag)
 {
 	LIST_REMOVE(frag, ordered);
 	free(frag);
@@ -137,9 +130,7 @@ frag_delete(frag)
  * should be.
  */
 static struct frag **
-frag_find(fragp, index)
-	struct frag **fragp;
-	u_int32_t index;
+frag_find(struct frag **fragp, u_int32_t index)
 {
 	while (*fragp && (*fragp)->index < index)
 		fragp = &LIST_NEXT(*fragp, ordered);
@@ -151,9 +142,7 @@ frag_find(fragp, index)
  * Returns the end of the chain, if not found.
  */
 static struct bucket **
-bucket_find(fragtab, key)
-	struct fragtab *fragtab;
-	const void *key;
+bucket_find(struct fragtab *fragtab, const void *key)
 {
 	struct bucket **bucketp;
 	unsigned int keyhash;
@@ -168,10 +157,7 @@ bucket_find(fragtab, key)
 
 /* Create and insert a new bucket */
 static void
-bucket_create(fragtab, key, dest)
-	struct fragtab *fragtab;
-	const void *key;
-	struct bucket **dest;
+bucket_create(struct fragtab *fragtab, const void *key, struct bucket **dest)
 {
 	struct bucket *bucket;
 	size_t size;
@@ -191,12 +177,8 @@ bucket_create(fragtab, key, dest)
 
 /* Create and insert a new fragment. */
 static void
-frag_create(fragtab, data, datalen, index, next_index, dest)
-	struct fragtab *fragtab;
-	const void *data;
-	size_t datalen;
-	u_int32_t index, next_index;
-	struct frag **dest;
+frag_create(struct fragtab *fragtab, const void *data, size_t datalen,
+						u_int32_t index, u_int32_t next_index, struct frag **dest)
 {
 	size_t size;
 	struct frag* frag;
@@ -215,9 +197,7 @@ frag_create(fragtab, data, datalen, index, next_index, dest)
 
 /* Delete a bucket and all the fragments it contains */
 static void
-bucket_delete(fragtab, bucket)
-	struct fragtab *fragtab;
-	struct bucket *bucket;
+bucket_delete(struct fragtab *fragtab, struct bucket *bucket)
 {
 	while (bucket->first_frag)
 		frag_delete(bucket->first_frag);
@@ -232,8 +212,7 @@ bucket_delete(fragtab, bucket)
  * Allocate an empty fragment table
  */
 struct fragtab *
-fragtab_new(keylen, maxbuckets)
-	int keylen, maxbuckets;
+fragtab_new(int keylen, int maxbuckets)
 {
 	struct fragtab *fragtab;
 	int i;
@@ -256,12 +235,8 @@ fragtab_new(keylen, maxbuckets)
  * to the young end of the lru list. 
  */
 void
-fragtab_put(fragtab, key, data, datalen, index, next_index)
-	struct fragtab *fragtab;
-	const void *key;
-	const void *data;
-	size_t datalen;
-	u_int32_t index, next_index;
+fragtab_put(struct fragtab *fragtab, const void *key, const void *data, size_t datalen,
+						u_int32_t index, u_int32_t next_index)
 {
 	struct bucket **bucketp, *bucket;
 	struct frag **fragp;
@@ -289,11 +264,7 @@ fragtab_put(fragtab, key, data, datalen, index, next_index)
  * or return NULL if it doesn't exist yet.
  */
 const void *
-fragtab_get(fragtab, key, index, datalenp)
-	struct fragtab *fragtab;
-	const void *key;
-	u_int32_t index;
-	size_t *datalenp;
+fragtab_get(struct fragtab *fragtab, const void *key, u_int32_t index, size_t *datalenp)
 {
 	struct bucket *bucket;
 	struct frag *frag;
@@ -313,9 +284,7 @@ fragtab_get(fragtab, key, index, datalenp)
  * Delete all fragments with the given key
  */
 void
-fragtab_del(fragtab, key)
-	struct fragtab *fragtab;
-	const void *key;
+fragtab_del(struct fragtab *fragtab, const void *key)
 {
 	struct bucket *bucket;
 
@@ -329,10 +298,8 @@ fragtab_del(fragtab, key)
  * ie each fragment's next_index is equal to the next fragment's index
  */
 int
-fragtab_check(fragtab, key, first_index, last_index)
-	struct fragtab *fragtab;
-	const void *key;
-	u_int32_t first_index, last_index;
+fragtab_check(struct fragtab *fragtab, const void *key,
+							u_int32_t first_index, u_int32_t last_index)
 {
 	struct bucket *bucket;
 	struct frag *frag;
@@ -360,8 +327,7 @@ fragtab_check(fragtab, key, first_index, last_index)
  * Destroy all storage associated with the fragment table
  */
 void
-fragtab_free(fragtab)
-	struct fragtab *fragtab;
+fragtab_free(struct fragtab *fragtab)
 {
 	int i;
 

@@ -57,9 +57,7 @@
 
 /* When the datalink type is DLT_PPP, we decode PPP-level packets */
 const char *
-ppp_tag(p, end)
-	const char *p;
-	const char *end;
+ppp_tag(const char *p, const char *end)
 {
 	static char tag[TAGLEN];
 

@@ -79,10 +79,7 @@ struct x11state {
  * description of the activity that's causing the traffic.
  */
 void
-tcp_x11(f, data, end)
-	struct flow *f;
-	const char *data;
-	const char *end;
+tcp_x11(struct flow *f,	const char *data, const char *end)
 {
 	struct x11state *state;
 

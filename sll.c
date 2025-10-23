@@ -68,9 +68,7 @@ struct sll_header {
 /* Return the tag for a Linux cooked socket packet */
 
 const char *
-sll_tag(p, end)
-        const char *p;
-	const char *end;
+sll_tag(const char *p, const char *end)
 {
 	struct sll_header *sll = (struct sll_header *)p;
 	const char *tag;

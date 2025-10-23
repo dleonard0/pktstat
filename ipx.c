@@ -119,8 +119,7 @@ static struct {
  * use Cisco's representation, suffixed by a colon and the decimal port number.
  */
 static const char *
-my_ipx_ntoa(addr)
-	void *addr;
+my_ipx_ntoa(void *addr)
 {
 	static char buf[] = "00000000.0000.0000.0000:0000";
 	u_int32_t ipx_net;
@@ -141,8 +140,7 @@ my_ipx_ntoa(addr)
 }
 
 const char *
-ipx_tag(p, end)
-	const char *p, *end;
+ipx_tag(const char *p, const char *end)
 {
 #if defined(__linux__)
 	struct ipxhdr h;

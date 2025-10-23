@@ -12,10 +12,7 @@
 #include "compat.h"
 
 size_t
-strlcpy(dst, src, len)
-	char *dst;
-	const char *src;
-	size_t len;
+strlcpy(char *dst, const char *src,	size_t len)
 {
 	size_t ret = 0;
 

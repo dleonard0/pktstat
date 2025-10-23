@@ -33,11 +33,7 @@
  * following object argument as a description for the flow.
  */
 void
-tcp_http(f, data, end, toserver)
-	struct flow *f;
-	const char *data;
-	const char *end;
-	int toserver;
+tcp_http(struct flow *f, const char *data, const char *end, int toserver)
 {
 	const char *d;
 

@@ -46,9 +46,7 @@
 #include "display.h"
 
 static int
-udp_cmp(a, b)
-	const void *a;
-	const void *b;
+udp_cmp(const void *a, const void *b)
 {
 	const u_int16_t*ia = (const u_int16_t*)a;
 	const u_int16_t*ib = (const u_int16_t*)b;
@@ -57,8 +55,7 @@ udp_cmp(a, b)
 }
 
 static unsigned int
-udp_hash(a)
-	const void *a;
+udp_hash(const void *a)
 {
 	const u_int16_t*ia = (const u_int16_t*)a;
 
@@ -80,8 +77,7 @@ udp_reset()
 
 /* Look up an IP address */
 const char *
-udp_lookup(port)
-	u_int16_t port;
+udp_lookup(u_int16_t port)
 {
 	const char *result;
 	static int oldnflag = -1;
@@ -122,11 +118,8 @@ udp_lookup(port)
 }
 
 const char *
-udp_tag(p, end, ip, ip6)
-	const char *p;
-	const char *end;
-	const struct ip *ip;
-	const struct ip6_hdr *ip6;
+udp_tag(const char *p, const char *end, const struct ip *ip,
+				const struct ip6_hdr *ip6)
 {
 	static char src[TAGLEN], dst[TAGLEN];
 	static char tag[TAGLEN];

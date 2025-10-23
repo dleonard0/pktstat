@@ -6,9 +6,7 @@
 #include "compat.h"
 
 int
-memcmp(pa, pb, len)
-	void *pa, *pb;
-	size_t len;
+memcmp(	void *pa, void *pb,	size_t len)
 {
 	unsigned char *a = (unsigned char *)pa;
 	unsigned char *b = (unsigned char *)pb;

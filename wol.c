@@ -32,10 +32,8 @@
  * is at the beginning.
  */
 const char *
-ether_wol(p, end, src)
-	const char *p;
-	const char *end;
-	const char *src;
+ether_wol(const char *p, const char *end,
+					const char *src)
 {
 	static const unsigned char 
             magic[6] = { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff },

@@ -62,9 +62,7 @@ struct pppoe_header {
 /* Return the tag for an Ethernet II frame */
 
 const char *
-ether_tag(p, end)
-        const char *p;
-	const char *end;
+ether_tag(const char *p, const char *end)
 {
 	struct ether_header eh;
 	u_int16_t type;
@@ -119,10 +117,8 @@ pppoe_tag(p, end)
 /* Return the tag for an ethernet-like frame, or NULL if unknown */
 
 const char *
-ether_tagx(type, p, end)
-	unsigned int type;	/* should be u_int16_t */
-	const char *p;
-	const char *end;
+ether_tagx(unsigned int type,	/* should be u_int16_t */
+					 const char *p, const char *end)
 {
 	/*
 	 * From IEEE Std 802.3 2000 edition:
@@ -225,8 +221,7 @@ static struct {
 
 /* 802.2 LLC header */
 static const char *
-llc_tag(p, end)
-	const char *p, *end;
+llc_tag(const char *p, const char *end)
 {
 	/* ANSI/IEEE Std 802.2 section 3.2 LLC PDU format */
 	struct llc {
@@ -335,8 +330,7 @@ static struct {
 
 /* Return string form of ethernet type */
 static const char *
-ethertype(type)
-	unsigned type;
+ethertype(unsigned type)
 {
 	int i;
 	static char unknown[32];
@@ -350,8 +344,7 @@ ethertype(type)
 
 /* 802.2 SNAP */
 static const char *
-snap_tag(p, end)
-	const char *p, *end;
+snap_tag(const char *p, const char *end)
 {
         u_int8_t *snap_oui; /* [3] */
         u_int8_t *snap_type; /* [2] */
