@@ -111,9 +111,7 @@ static void printhelp(void);
 /* Return SI unit representation for number x, e.g (3000,"%.1f") -> "3.0k" */
 static
 const char *
-mega(x, fmt)
-	double x;
-	const char *fmt;
+mega(double x, const char *fmt)
 {
 	static char buf[1024];	/* XXX - arbitrary size */
 	static char suffix[] = " kMGTPE";
@@ -139,8 +137,7 @@ mega(x, fmt)
 
 /* Return human-friendly time expression, eg in days, weeks, hours etc. */
 static const char *
-days(td)
-	double td;
+days(double td)
 {
 	static char buf[1024];	/* XXX - arbitrary size */
 	unsigned long t = td;
@@ -179,8 +176,7 @@ days(td)
 
 /* Prepare the display using curses */
 void
-display_open(device, filter)
-	const char *device, *filter;
+display_open(const char *device, const char *filter)
 {
 
 	display_device = device;
@@ -205,8 +201,7 @@ display_close()
 }
 
 static void
-update_stats(period)
-	double period;
+update_stats(double period)
 {
 	int i;
 	unsigned long sum;
@@ -278,8 +273,7 @@ batch_update(double period)
 
 /* Update the display, sorting and drawing all the computed tags */
 void
-display_update(period)
-	double period;
+display_update(double period)
 {
 	int i, flags, ch;
 	int maxx, maxy, y, x;

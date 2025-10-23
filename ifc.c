@@ -42,8 +42,7 @@ static char ifname[IFNAMSIZ];
 
 /* Specify the interface name for future ifc_flags calls */
 void
-ifc_init(interface)
-	const char *interface;
+ifc_init(const char *interface)
 {
 	/* Allocate a raw socket for later kernel queries on ifc state */
 #if defined(AF_PACKET)

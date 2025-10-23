@@ -45,9 +45,7 @@ struct smtp_state {
 
 /* Returns pointer to string after prefix, or NULL if no match */
 const char *
-strip_prefix(s, prefix)
-	const char *s;
-	const char *prefix;
+strip_prefix(const char *s, const char *prefix)
 {
 	while (*prefix)
 	    if (*s++ != *prefix++)
@@ -58,8 +56,7 @@ strip_prefix(s, prefix)
 /* Normalize a line by uppercasing the command word(s), and stripping
  * and collapsing whitespace */
 static void
-normalize_line(line)
-	char *line;
+normalize_line(char *line)
 {
 	char *s, *p;
 	int has_colon;
@@ -116,8 +113,7 @@ normalize_line(line)
  */
 
 static void
-normalize_addr(line)
-	char *line;
+normalize_addr(char *line)
 {
 	char *s, *t, *u;
 
@@ -142,9 +138,7 @@ normalize_addr(line)
 }
 
 static void
-smtp_line(f, line)
-	struct flow *f;
-	const char *line;
+smtp_line(struct flow *f,	const char *line)
 {
 	struct smtp_state *state;
 	const char *s;
@@ -223,11 +217,8 @@ if (log)fclose(log);
  * Look for simple SMTP (RFC 2822) commands.
  */
 void
-tcp_smtp(f, data, end, toserver)
-	struct flow *f;
-	const char *data;
-	const char *end;
-	int toserver;
+tcp_smtp(struct flow *f, const char *data, const char *end,
+				 int toserver)
 {
 	const char *d;
 	struct smtp_state *state;

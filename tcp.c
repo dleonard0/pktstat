@@ -65,9 +65,7 @@ static struct {
 } ftp;
 
 static int
-tcp_cmp(a, b)
-	const void *a;
-	const void *b;
+tcp_cmp(const void *a, const void *b)
 {
 	const u_int16_t*ia = (const u_int16_t*)a;
 	const u_int16_t*ib = (const u_int16_t*)b;
@@ -76,8 +74,7 @@ tcp_cmp(a, b)
 }
 
 static unsigned int
-tcp_hash(a)
-	const void *a;
+tcp_hash(const void *a)
 {
 	const u_int16_t*ia = (const u_int16_t*)a;
 
@@ -99,8 +96,7 @@ tcp_reset()
 
 /* Look up a TCP port's symbolic name */
 const char *
-tcp_lookup(port)
-	u_int16_t port;
+tcp_lookup(u_int16_t port)
 {
 	const char *result;
 	static int oldnflag = -1;
@@ -143,11 +139,8 @@ tcp_lookup(port)
 }
 
 const char *
-tcp_tag(p, end, ip, ip6)
-	const char *p;
-	const char *end;
-	const struct ip *ip;
-	const struct ip6_hdr *ip6;
+tcp_tag(const char *p, const char *end, const struct ip *ip,
+				const struct ip6_hdr *ip6)
 {
 	static char src[TAGLEN], dst[TAGLEN];
 	static char tag[TAGLEN];
@@ -328,10 +321,7 @@ tcp_tag(p, end, ip, ip6)
  * back to the control flow
  */
 static void
-link_ftp_port(d, tag, end)
-	const char *d;
-	const char *tag;
-	const char *end;
+link_ftp_port(const char *d, const char *tag, const char *end)
 {
 	union {
 	    struct in_addr addr;
@@ -365,12 +355,9 @@ link_ftp_port(d, tag, end)
 
 /* Same, but for EPRT */
 static void
-link_ftp_eport(d, tag, end, defaddr, defaddr6)
-	const char *d;
-	const char *tag;
-	const char *end;
-	const struct in_addr *defaddr;
-	const struct in6_addr *defaddr6;
+link_ftp_eport(const char *d, const char *tag, const char *end,
+							 const struct in_addr *defaddr, const struct in6_addr *defaddr6)
+
 {
         struct in_addr addr;
 	unsigned int port;

@@ -43,16 +43,16 @@
 #  define XXX     __attribute__((__packed__))
 typedef struct {
 	u_int32_t 	net		XXX;
-	u_int8_t 	host[6] 	XXX;
+	u_int8_t 	host[6];
 	u_int16_t	port		XXX;
 } ipx_address, ipx_addr_t;
 struct ipxhdr {
         u_int16_t       ipx_sum XXX;    /* Checksum */
         u_int16_t       ipx_len XXX;    /* Length, in bytes, including header */
-        u_int8_t        ipx_tc  XXX;    /* Transport Control (i.e. hop count) */
-        u_int8_t        ipx_pt  XXX;    /* Packet Type (i.e. lev 2 protocol) */
-        ipx_addr_t      ipx_dna XXX;    /* Destination Network Address */
-        ipx_addr_t      ipx_sna XXX;    /* Source Network Address */
+        u_int8_t        ipx_tc;         /* Transport Control (i.e. hop count) */
+        u_int8_t        ipx_pt;         /* Packet Type (i.e. lev 2 protocol) */
+        ipx_addr_t      ipx_dna;        /* Destination Network Address */
+        ipx_addr_t      ipx_sna;        /* Source Network Address */
 };
 #  undef XXX
 # else 
@@ -119,8 +119,7 @@ static struct {
  * use Cisco's representation, suffixed by a colon and the decimal port number.
  */
 static const char *
-my_ipx_ntoa(addr)
-	void *addr;
+my_ipx_ntoa(void *addr)
 {
 	static char buf[] = "00000000.0000.0000.0000:0000";
 	u_int32_t ipx_net;
@@ -141,8 +140,7 @@ my_ipx_ntoa(addr)
 }
 
 const char *
-ipx_tag(p, end)
-	const char *p, *end;
+ipx_tag(const char *p, const char *end)
 {
 #if defined(__linux__)
 	struct ipxhdr h;

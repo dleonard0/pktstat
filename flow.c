@@ -41,8 +41,7 @@ static int maxflows = 0;
 
 /* Generate a hash value for a tag */
 static unsigned int
-hash(tag)
-	const char *tag;
+hash(const char *tag)
 {
 	unsigned int result;
 
@@ -55,8 +54,7 @@ hash(tag)
 
 /* Find a flow by its tag */
 struct flow *
-findflow(tag)
-	const char *tag;
+findflow(const char *tag)
 {
 	int i;
 	unsigned int taghash = hash(tag);
@@ -98,9 +96,7 @@ findflow(tag)
 
 /* Compare flows by the number of octets they have carried (reverse order) */
 int
-octetcmp(a, b)
-	const void *a;
-	const void *b;
+octetcmp(const void *a,	const void *b)
 {
 	const struct flow *fa = (const struct flow *)a;
 	const struct flow *fb = (const struct flow *)b;
@@ -109,9 +105,7 @@ octetcmp(a, b)
 
 /* Compare flows by their tag */
 int
-tagcmp(a, b)
-	const void *a;
-	const void *b;
+tagcmp(	const void *a, const void *b)
 {
 	const struct flow *fa = (const struct flow *)a;
 	const struct flow *fb = (const struct flow *)b;
@@ -120,9 +114,7 @@ tagcmp(a, b)
 
 /* Compare flows by the time they were last seen (reverse order) */
 int
-lastcmp(a, b)
-	const void *a;
-	const void *b;
+lastcmp(const void *a, const void *b)
 {
 	const struct flow *fa = (const struct flow *)a;
 	const struct flow *fb = (const struct flow *)b;
@@ -137,9 +129,7 @@ lastcmp(a, b)
 
 /* Compare flows by their packet count (reverse order) */
 int
-packetcmp(a, b)
-	const void *a;
-	const void *b;
+packetcmp(const void *a, const void *b)
 {
 	const struct flow *fa = (const struct flow *)a;
 	const struct flow *fb = (const struct flow *)b;
@@ -160,8 +150,7 @@ flow_zero()
 
 /* Remove a flow */
 void
-flow_del(f)
-	struct flow *f;
+flow_del(struct flow *f)
 {
 	int i = f - flows;
 

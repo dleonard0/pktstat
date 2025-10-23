@@ -60,10 +60,7 @@ static char *typetab[] = {
 #define lengthof(a) (sizeof (a) / sizeof (a)[0])
 
 const char *
-icmp_tag(p, end, ip)
-	const char *p;
-	const char *end;
-	const struct ip *ip;
+icmp_tag(	const char *p, const char *end, const struct ip *ip)
 {
 	const char *src, *dst;
 	static char tag[TAGLEN];

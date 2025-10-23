@@ -104,10 +104,8 @@ void check_canary(const volatile unsigned char *canary, size_t sz) {
  * This is called directly from libpcap.
  */
 static void
-upcall_from_pcap(context, hdr, data)
-	u_char *context;
-	const struct pcap_pkthdr *hdr;
-	const u_char *data;
+upcall_from_pcap(u_char *context,	const struct pcap_pkthdr *hdr,
+								 const u_char *data)
 {
 	const char *tag;
 	const char *(*fn)(const char *, const char *) =
@@ -143,14 +141,13 @@ pcap_cleanup()
 
 /* main */
 int
-main(argc, argv)
-	int argc;
-	char *argv[];
+main(	int argc, char *argv[])
 {
 	int ch;
 	extern int optind;
 	extern char *optarg;
 	pcap_t *p;
+	pcap_if_t *all_devs;
 	char errbuf[PCAP_ERRBUF_SIZE];
 	char *interface = NULL;
 	int error = 0;
@@ -252,10 +249,14 @@ main(argc, argv)
 	}
 
 	/* Open the interface */
-	if (interface == NULL)
-		interface = pcap_lookupdev(errbuf);
-	if (!interface) 
-		errx(1, "pcap_lookupdev: %s", errbuf);
+	if (interface == NULL) {
+		if (pcap_findalldevs(&all_devs, errbuf) == -1) {
+			errx(1, "pcap_findalldevs: %s", errbuf);
+		}
+		else {
+			interface = all_devs->name;
+		}
+	}
 	p = pcap_open_live(interface, snaplen, Pflag ? 0 : 1, 10, errbuf);
 	if (!p) 
 		errx(1, "%s", errbuf);

@@ -29,9 +29,7 @@
  * of combined flows.
  */
 const char *
-tag_combine(src, dst)
-	const char *src;
-	const char *dst;
+tag_combine(const char *src, const char *dst)
 {
 	static char buf[TAGLEN];
 	static char buf2[TAGLEN];

@@ -48,9 +48,7 @@
 
 /* Compare two IPv6 addresses */
 static int
-in6addr_cmp(a, b)
-	const void *a;
-	const void *b;
+in6addr_cmp(const void *a, const void *b)
 {
 	const struct in6_addr *ia = (const struct in6_addr *)a;
 	const struct in6_addr *ib = (const struct in6_addr *)b;
@@ -60,8 +58,7 @@ in6addr_cmp(a, b)
 
 /* Compute a hash value of an IPv6 address */
 static unsigned int
-in6addr_hash(a)
-	const void *a;
+in6addr_hash(const void *a)
 {
 	const struct in6_addr *ia = (const struct in6_addr *)a;
 
@@ -77,8 +74,7 @@ static struct hash ip6_hash = {
 
 /* Look up an IP address */
 const char *
-ip6_lookup(addr)
-	const struct in6_addr *addr;
+ip6_lookup(const struct in6_addr *addr)
 {
 	const char *result;
 	static	int old_nflag = -1;
@@ -127,9 +123,7 @@ ip6_lookup(addr)
 }
 
 const char *
-ip6_tag(p, end)
-	const char *p;
-	const char *end;
+ip6_tag(const char *p, const char *end)
 {
 	const struct ip6_hdr *ip6;
 	static char tag[TAGLEN];

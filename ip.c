@@ -51,9 +51,7 @@ static const char *ip_fragment(const char *p, const char *end,
 static const char *ip_pkt_tag(const char *p, const char *end);
 
 static int
-inaddr_cmp(a, b)
-	const void *a;
-	const void *b;
+inaddr_cmp(const void *a, const void *b)
 {
 	const struct in_addr *ia = (const struct in_addr *)a;
 	const struct in_addr *ib = (const struct in_addr *)b;
@@ -62,8 +60,7 @@ inaddr_cmp(a, b)
 }
 
 static unsigned int
-inaddr_hash(a)
-	const void *a;
+inaddr_hash(const void *a)
 {
 	const struct in_addr *ia = (const struct in_addr *)a;
 
@@ -91,8 +88,7 @@ ip_reset()
 
 /* Look up an IP address */
 const char *
-ip_lookup(addr)
-	const struct in_addr *addr;
+ip_lookup(const struct in_addr *addr)
 {
 	const char *result;
 	static	int old_nflag = -1;
@@ -142,10 +138,8 @@ ip_lookup(addr)
 
 /* Handle a fragment */
 static const char *
-ip_fragment(p, end, offset)
-	const char *p;
-	const char *end;
-	unsigned offset;
+ip_fragment(const char *p, const char *end,
+						unsigned offset)
 {
 	const struct ip *ip = (const struct ip *)p;
 	struct ipfkey {
@@ -195,9 +189,7 @@ if (!ip_fragtab) abort();
 }
 
 static const char *
-ip_pkt_tag(p, end)
-	const char *p;
-	const char *end;
+ip_pkt_tag(const char *p, const char *end)
 {
 	const struct ip *ip = (const struct ip *)p;
 	const char *pktend;
@@ -241,9 +233,7 @@ ip_pkt_tag(p, end)
 }
 
 const char *
-ip_tag(p, end)
-	const char *p;
-	const char *end;
+ip_tag(	const char *p, const char *end)
 {
 	const struct ip *ip = (struct ip *)p;
 	u_int16_t offset;
