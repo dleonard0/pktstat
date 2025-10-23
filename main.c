@@ -147,6 +147,7 @@ main(	int argc, char *argv[])
 	extern int optind;
 	extern char *optarg;
 	pcap_t *p;
+	pcap_if_t *all_devs;
 	char errbuf[PCAP_ERRBUF_SIZE];
 	char *interface = NULL;
 	int error = 0;
@@ -248,10 +249,14 @@ main(	int argc, char *argv[])
 	}
 
 	/* Open the interface */
-	if (interface == NULL)
-		interface = pcap_lookupdev(errbuf);
-	if (!interface) 
-		errx(1, "pcap_lookupdev: %s", errbuf);
+	if (interface == NULL) {
+		if (pcap_findalldevs(&all_devs, errbuf) == -1) {
+			errx(1, "pcap_findalldevs: %s", errbuf);
+		}
+		else {
+			interface = all_devs->name;
+		}
+	}
 	p = pcap_open_live(interface, snaplen, Pflag ? 0 : 1, 10, errbuf);
 	if (!p) 
 		errx(1, "%s", errbuf);
